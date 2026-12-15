@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: safesocial-backend
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:safesocial}
+    username: ${POSTGRES_USER:safesocial_user}
+    password: ${POSTGRES_PASSWORD:change_me_in_local_env}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
