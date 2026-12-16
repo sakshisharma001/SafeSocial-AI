@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -20,7 +21,7 @@ class HealthControllerTest {
     private MockMvc mockMvc;
 
     @Test
-    void healthEndpointReturnsUp() throws Exception {
+    void healthEndpointReturnsUpWithoutAuth() throws Exception {
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"))
@@ -29,7 +30,8 @@ class HealthControllerTest {
     }
 
     @Test
-    void unknownEndpointReturnsClean404Json() throws Exception {
+    @WithMockUser
+    void unknownEndpointReturnsClean404JsonWhenAuthenticated() throws Exception {
         mockMvc.perform(get("/api/does-not-exist"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
