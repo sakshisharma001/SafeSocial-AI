@@ -1,0 +1,37 @@
+from typing import Literal
+from pydantic import BaseModel, Field, field_validator
+
+
+class HealthResponse(BaseModel):
+    status: str
+    service: str
+    version: str
+
+
+class UrlAnalyzeRequest(BaseModel):
+    url: str = Field(..., min_length=1, max_length=2048, description="Untrusted URL to inspect statically")
+
+    @field_validator("url")
+    @classmethod
+    def strip_and_validate(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("URL must not be blank")
+        return cleaned
+
+
+class UrlFinding(BaseModel):
+    indicator: str
+    severity: Literal["LOW", "MEDIUM", "HIGH"]
+    explanation: str
+
+
+class UrlAnalyzeResponse(BaseModel):
+    defanged_url: str
+    scheme: str
+    hostname: str | None
+    registered_domain: str | None
+    risk_score: float = Field(..., ge=0.0, le=1.0)
+    risk_level: Literal["LOW", "MEDIUM", "HIGH", "UNCERTAIN"]
+    findings: list[UrlFinding]
+    ssrf_safe_note: str
