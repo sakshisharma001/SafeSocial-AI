@@ -5,6 +5,7 @@ import unicodedata
 from urllib.parse import urlparse
 
 from app.schemas import UrlAnalyzeResponse, UrlFinding
+from app.services.threat_intel import threat_intel_client
 
 UNSAFE_SCHEMES = {"javascript", "data", "vbscript", "file"}
 SUSPICIOUS_TLDS = {
@@ -239,6 +240,25 @@ def analyze_url(raw_url: str) -> UrlAnalyzeResponse:
             explanation="URL path contains credential-harvesting keywords alongside other risk signals."
         ))
 
+    indicators = {f.indicator for f in findings}
+    skip_reason = None
+    if "INTERNAL_OR_SSRF_TARGET" in indicators or "UNSAFE_SCHEME" in indicators:
+        skip_reason = "Skipped external threat-intel lookup to prevent leaking internal or unsafe URLs."
+
+    threat_intel = threat_intel_client.lookup_url(candidate, skip_reason=skip_reason)
+    if threat_intel.verdict == "MALICIOUS":
+        findings.append(UrlFinding(
+            indicator="THREAT_INTEL_MATCH",
+            severity="HIGH",
+            explanation=threat_intel.details
+        ))
+    elif threat_intel.verdict == "SUSPICIOUS":
+        findings.append(UrlFinding(
+            indicator="THREAT_INTEL_SUSPICIOUS",
+            severity="MEDIUM",
+            explanation=threat_intel.details
+        ))
+
     raw_score = sum(SEVERITY_WEIGHTS[f.severity] for f in findings)
     risk_score = round(min(1.0, raw_score), 3)
 
@@ -257,5 +277,6 @@ def analyze_url(raw_url: str) -> UrlAnalyzeResponse:
         risk_score=risk_score,
         risk_level=risk_level,
         findings=findings,
-        ssrf_safe_note="Analyzed statically without performing any outbound HTTP or DNS request."
+        threat_intel=threat_intel,
+        ssrf_safe_note="Analyzed statically without fetching the target URL; external checks only query approved threat-intel APIs."
     )

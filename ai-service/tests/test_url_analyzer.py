@@ -1,8 +1,14 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def disable_live_threat_intel(monkeypatch):
+    monkeypatch.setenv("THREAT_INTEL_ENABLED", "false")
 
 
 def test_health_endpoint():
