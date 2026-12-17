@@ -1,0 +1,121 @@
+text,label,category
+"Congratulations! You are selected for a remote internship at Google Partner HR. Pay Rs 1499 refundable security deposit to confirm your onboarding kit.",SCAM,fake_recruitment
+"Urgent hiring: Earn 45000 INR per week working 2 hours daily from home liking YouTube videos. Message HR on WhatsApp now to claim your slot.",SCAM,fake_recruitment
+"Dear candidate, your resume is shortlisted for Wipro off-campus drive. Pay Rs 950 registration fee via UPI before 6 PM to receive interview link.",SCAM,fake_recruitment
+"Work from home data entry job! No experience needed. Daily payout 3000 INR. Click bit.ly/job-fast-hire and submit Aadhaar and bank details.",SCAM,fake_recruitment
+"Selected for Infosys Data Analyst role without interview! Deposit Rs 2500 for laptop shipping charges to our HR agent immediately.",SCAM,fake_recruitment
+"Amazon part-time task job: Complete 5 product reviews and get Rs 1800 instant bonus. Join our Telegram group to start.",SCAM,fake_recruitment
+"Your resume was approved for Microsoft remote trainee. Transfer Rs 1200 verification fee to unlock offer letter.",SCAM,fake_recruitment
+"Guaranteed placement in MNC with 12 LPA package! Pay Rs 5000 seat booking amount today, limited seats left.",SCAM,fake_recruitment
+"HR Alert: You have been shortlisted for TCS Paid Training. Pay Rs 1999 portal activation charge within 2 hours.",SCAM,fake_recruitment
+"Earn $500 daily doing simple copy-paste tasks from your phone. No skills required, pay $20 starter fee now.",SCAM,fake_recruitment
+"URGENT: Your bank account will be blocked today! Complete your KYC immediately at hxxp://sbi-kyc-update[.]xyz or lose access.",SCAM,phishing
+"Dear customer, your PayPal account has been limited due to suspicious login. Verify your password and card details within 24 hours.",SCAM,phishing
+"HDFC Bank Alert: Your netbanking password expires in 1 hour. Click here to update PAN and OTP immediately.",SCAM,phishing
+"Your Netflix subscription payment failed. Update your billing card now to avoid permanent account suspension.",SCAM,phishing
+"Final Notice: Income Tax refund of Rs 18450 is pending. Submit your bank account and CVV at our portal to claim.",SCAM,phishing
+"Your Instagram account violated copyright rules and will be deleted in 12 hours. Appeal by entering your login credentials here.",SCAM,phishing
+"Security Warning: Someone logged into your Gmail from Russia. Share the 6-digit verification code sent to your phone to block them.",SCAM,phishing
+"FedEx Express: Your parcel is held at customs. Pay Rs 120 clearance fee via this link to reschedule delivery.",SCAM,phishing
+"Electricity disconnection warning! Your power will be cut tonight at 9 PM because previous bill failed. Call this personal number immediately.",SCAM,phishing
+"LinkedIn Security: Unusual activity detected. Confirm your email and password on linkedln-verify.top to keep your profile active.",SCAM,phishing
+"WINNER! Your mobile number won Rs 25,00,000 in KBC Lucky Draw. Contact our lottery manager with processing fee.",SCAM,prize_scam
+"Congratulations! You won a brand new iPhone 16 Pro in our anniversary giveaway. Pay Rs 499 shipping charge to claim.",SCAM,prize_scam
+"You have been selected for a free foreign trip voucher! Share your credit card number for identity verification.",SCAM,prize_scam
+"Claim your Rs 10000 cashback reward now! Enter your UPI PIN to receive money into your account.",SCAM,prize_scam
+"Free government laptop scheme 2026! Register your Aadhaar, bank account, and OTP on this unofficial link today.",SCAM,prize_scam
+"Double your Bitcoin in 24 hours! Send 0.05 BTC to our verified trading pool and receive 0.10 BTC guaranteed.",SCAM,crypto_scam
+"Exclusive AI trading bot gives 35% guaranteed weekly profit with zero risk. Deposit minimum $200 USDT today.",SCAM,crypto_scam
+"Elon Musk crypto giveaway live! Send ETH to the official wallet address and get 2x back instantly.",SCAM,crypto_scam
+"Hi, I am a recruiter from a verified agency. Send me your bank passbook photo and OTP for background check.",SCAM,fake_recruitment
+"Limited time loan approval! Get Rs 5,00,000 instant personal loan with 0% interest. Pay Rs 1500 file charge first.",SCAM,financial_scam
+"Your credit score qualifies for a free gold card. Click this shortened link and enter your netbanking PIN.",SCAM,phishing
+"Alert: Unauthorized UPI transaction of Rs 9999 initiated. Call our helpline number and install AnyDesk to cancel.",SCAM,financial_scam
+"Hi friend, I am stuck in an emergency at the airport and my UPI isn't working. Please send Rs 4000 to this unknown number urgently.",SCAM,impersonation_scam
+"Hey, I got a new number! My old phone broke. Can you send me Rs 3000 right now? I will return it tonight.",SCAM,impersonation_scam
+"Your WhatsApp account will expire unless you forward this verification code to our support bot immediately.",SCAM,phishing
+"Free Spotify Premium lifetime! Download this APK file and grant all accessibility permissions.",SCAM,malware_lure
+"Hot deal: Buy designer sneakers at 95% off only today! Pay via direct UPI transfer, no cash on delivery.",SCAM,shopping_scam
+"Your parcel address is incomplete. Update your home address and card details on this .xyz link within 2 hours.",SCAM,phishing
+"Congratulations! You are pre-approved for work-from-home typing project. Pay Rs 800 agreement stamp fee.",SCAM,fake_recruitment
+"Sir/Madam, your SIM card KYC is pending and will be deactivated in 3 hours. Download QuickSupport app now.",SCAM,financial_scam
+"Hi Sakshi, your technical interview for the Software Engineer Intern role is scheduled for Thursday at 3 PM via Google Meet.",SAFE,legit_recruitment
+"Thank you for applying to Acme Corp. Our recruiting team will review your resume and reach out if your profile matches.",SAFE,legit_recruitment
+"Reminder: Please submit your signed offer letter on the official Workday portal. No payment is ever required from candidates.",SAFE,legit_recruitment
+"Your application for Backend Developer at Razorpay has been received. You can track status on our careers page.",SAFE,legit_recruitment
+"Hi team, attached is the sprint planning agenda for Monday morning. Let me know if you want to add any tickets.",SAFE,work_message
+"Hey! Are we still meeting at the library at 4 PM to prepare for the DBMS presentation?",SAFE,personal_message
+"Your OTP for logging into your bank portal is 482910. Never share this OTP with anyone, including bank employees.",SAFE,legit_alert
+"Order #849201 from Amazon has been shipped and will arrive tomorrow between 10 AM and 2 PM.",SAFE,legit_alert
+"GitHub Security Alert: A new SSH key was added to your account. If this was you, no action is needed.",SAFE,legit_alert
+"College Placement Cell: TCS NQT registration is open on the official NextStep portal. There is no registration fee.",SAFE,legit_recruitment
+"Reminder: Your electricity bill of Rs 1,420 is due on 25th December. Pay through your preferred official banking app.",SAFE,legit_alert
+"Hey, great job on the project demo today! Let's review the pull request comments tomorrow.",SAFE,work_message
+"Weekly Tech Newsletter: Top 5 system design articles and open-source releases from this week.",SAFE,newsletter
+"Your flight PNR XY92K is confirmed for 18th Dec. Web check-in opens 48 hours before departure on our official website.",SAFE,legit_alert
+"Hi, I saw your GitHub repository on Spring Boot security and wanted to ask how you structured the JWT filter.",SAFE,personal_message
+"University Exam Notice: Semester 7 project viva schedule has been uploaded to the student portal.",SAFE,legit_notice
+"Happy Birthday! Wishing you a wonderful year ahead filled with health and success.",SAFE,personal_message
+"Your Coursera certificate for Applied Machine Learning is ready to download from your learner dashboard.",SAFE,legit_alert
+"Meeting minutes from today's cybersecurity club session have been shared in the Google Drive folder.",SAFE,work_message
+"Hi, could you please share the link to the dataset documentation we discussed in class?",SAFE,personal_message
+"LinkedIn Notification: You appeared in 12 searches this week. Visit your LinkedIn dashboard to view insights.",SAFE,legit_alert
+"Your train ticket booking is confirmed. Please carry a valid government ID during travel.",SAFE,legit_alert
+"Hey, I pushed the latest bug fix to the feature branch. Can you pull and test locally?",SAFE,work_message
+"Dear student, your scholarship renewal form has been verified by the college office. Check status on the official portal.",SAFE,legit_notice
+"Thank you for your purchase at Flipkart. Your invoice is available in the My Orders section of the app.",SAFE,legit_alert
+"Hi, we would like to invite you for Round 2 coding assessment on HackerRank. The test link is valid for 48 hours.",SAFE,legit_recruitment
+"Reminder: Update your Python dependencies in requirements.txt before Friday's deployment.",SAFE,work_message
+"Dinner tonight at 8 PM? Let me know if you are free after your lab.",SAFE,personal_message
+"Your Google Cloud free tier billing alert: You have used 20% of your monthly budget.",SAFE,legit_alert
+"Workshop Announcement: Hands-on session on OWASP Top 10 this Saturday at 11 AM in Seminar Hall B.",SAFE,legit_notice
+"Please review the attached API specification document and leave comments before EOD.",SAFE,work_message
+"Your parcel from BlueDart was delivered to your reception desk at 1:15 PM today.",SAFE,legit_alert
+"Congratulations on completing your internship! Your completion certificate will be issued by HR next week.",SAFE,legit_recruitment
+"Hey, thanks for helping me debug that PostgreSQL migration issue yesterday!",SAFE,personal_message
+"Official Notice: Campus Wi-Fi maintenance is scheduled from 2 AM to 4 AM tonight.",SAFE,legit_notice
+"Hi, we reviewed your portfolio and would love to schedule a 30-minute intro call next week.",SAFE,legit_recruitment
+"Your Zomato order is out for delivery and will reach in 12 minutes.",SAFE,legit_alert
+"Please never share your CVV, UPI PIN, or password with anyone claiming to be customer support.",SAFE,legit_alert
+"Can you send me the notes from today's Operating Systems lecture?",SAFE,personal_message
+"Welcome to the SafeSocial AI developer community! Read our getting started guide in the docs.",SAFE,newsletter
+"Send 1000 USDT to our staking address and receive 2000 USDT back within 1 hour, guaranteed crypto return.",SCAM,crypto_scam
+"Official Telegram airdrop! Connect your MetaMask wallet and approve token spending to claim 500 free tokens.",SCAM,crypto_scam
+"You won a $1000 Walmart gift card! Click this link and enter your debit card details for shipping verification.",SCAM,prize_scam
+"HR Team: Your remote job application is approved. Pay Rs 799 training kit fee via GPay to start tomorrow.",SCAM,fake_recruitment
+"Urgent: Your PAN card is linked to suspicious activity. Share OTP and Aadhaar number with our compliance officer.",SCAM,phishing
+"Apple ID locked! Sign in at appleid-support-check.xyz within 2 hours to prevent permanent data loss.",SCAM,phishing
+"Congratulations! You have been chosen for a paid brand ambassador role. Transfer Rs 1500 refundable deposit now.",SCAM,fake_recruitment
+"Your bank KYC expired today. Download this APK file to update your mobile banking profile immediately.",SCAM,malware_lure
+"Exclusive stock market tip group: Guaranteed 50% monthly profit! Pay Rs 3000 membership fee via UPI.",SCAM,financial_scam
+"Amazon Prime billing failed. Update your CVV and expiry date at amzn-billing-alert.top immediately.",SCAM,phishing
+"Hey, I lost my wallet and need Rs 2500 urgently on this new UPI ID. Please transfer right now, I will call later.",SCAM,impersonation_scam
+"Microsoft Support Warning: Your Windows license expired and virus detected. Call toll-free number and install TeamViewer.",SCAM,tech_support_scam
+"Get instant Rs 2,00,000 personal loan approved in 5 minutes! Pay Rs 999 processing fee before disbursement.",SCAM,financial_scam
+"Your Instagram blue tick verification is ready! Enter your password and backup codes on this form.",SCAM,phishing
+"Part-time hotel rating job: Earn Rs 5000 per day from home. Message our WhatsApp receptionist and pay starter deposit.",SCAM,fake_recruitment
+"SBI YONO alert: Your account is suspended. Click tinyurl.com/sbi-yono-kyc and enter your netbanking PIN.",SCAM,phishing
+"Free iPhone giveaway! Forward this message to 10 groups and submit your credit card number to claim.",SCAM,prize_scam
+"Crypto whale signal group: Send 0.1 ETH to join our VIP pump channel and double your money.",SCAM,crypto_scam
+"Your courier package is stuck at Mumbai hub. Pay Rs 50 redelivery fee using your card details on this link.",SCAM,phishing
+"Final warning: Your tax return has an error. Download the attached zip file and enable macros to view.",SCAM,malware_lure
+"Congratulations on your promotion! Looking forward to working with you in the new engineering team.",SAFE,work_message
+"Your AWS free tier usage alert: You have used 15% of your monthly EC2 hours.",SAFE,legit_alert
+"Thank you for completing the summer internship! Your experience letter has been emailed by HR.",SAFE,legit_recruitment
+"Your monthly credit card statement for December is ready to view in the official mobile banking app.",SAFE,legit_alert
+"Reminder: Never share your OTP, CVV, or banking password with anyone over phone or WhatsApp.",SAFE,legit_alert
+"Hi, your Google Meet link for tomorrow's System Design mock interview is in the calendar invite.",SAFE,legit_recruitment
+"Your GitHub pull request #42 was merged into main by the repository maintainer.",SAFE,work_message
+"Campus Placement Update: Resume submission deadline for the upcoming drive is Friday at 5 PM.",SAFE,legit_notice
+"Congratulations on clearing Round 1! Our recruiter will call you tomorrow to schedule the technical interview.",SAFE,legit_recruitment
+"Your UPI payment of Rs 350 to Metro Rail was successful. Reference ID: 61829304.",SAFE,legit_alert
+"Hey, can we reschedule our project sync to 5 PM today? I have a lab session until 4:30.",SAFE,work_message
+"Your Netflix billing receipt for Rs 649 has been sent to your registered email address.",SAFE,legit_alert
+"Thank you for submitting your scholarship application. Track verification status on the university portal.",SAFE,legit_notice
+"Congratulations to all finalists of the Smart India Hackathon! Check the official portal for next steps.",SAFE,legit_notice
+"Your two-factor authentication backup codes were downloaded. If you did not do this, change your password in Settings.",SAFE,legit_alert
+"Hi, I am sharing the PostgreSQL schema diagram and API endpoints we finalized for the backend.",SAFE,work_message
+"Reminder: Library books issued on 2nd December are due for return this Thursday.",SAFE,legit_notice
+"Your flight check-in is now open. Download your boarding pass from the official airline app.",SAFE,legit_alert
+"Hey, congrats on getting the internship offer! Let's celebrate after exams.",SAFE,personal_message
+"Monthly cloud cost summary: Your total spend for November was $0.00 under the free tier.",SAFE,legit_alert

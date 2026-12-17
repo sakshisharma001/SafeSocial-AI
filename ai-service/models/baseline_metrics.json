@@ -1,0 +1,124 @@
+{
+  "model_type": "TfidfVectorizer(1,2) + LogisticRegression(balanced)",
+  "model_version": "baseline-v1",
+  "dataset": "scam_samples.csv",
+  "splits": {
+    "train_samples": 84,
+    "val_samples": 18,
+    "test_samples": 18
+  },
+  "validation": {
+    "samples": 18,
+    "precision": 1.0,
+    "recall": 0.7778,
+    "f1_score": 0.875,
+    "roc_auc": 0.9877,
+    "confusion_matrix": {
+      "labels": [
+        "SAFE(0)",
+        "SCAM(1)"
+      ],
+      "matrix": [
+        [
+          9,
+          0
+        ],
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    "false_positives_count": 0,
+    "false_negatives_count": 2,
+    "false_positive_examples": [],
+    "false_negative_examples": [
+      "Security Warning: Someone logged into your Gmail from Russia. Share the 6-digit verification code sent to your phone to block them.",
+      "Hi, I am a recruiter from a verified agency. Send me your bank passbook photo and OTP for background check."
+    ],
+    "classification_report": {
+      "SAFE": {
+        "precision": 0.8181818181818182,
+        "recall": 1.0,
+        "f1-score": 0.9,
+        "support": 9.0
+      },
+      "SCAM": {
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.875,
+        "support": 9.0
+      },
+      "accuracy": 0.8888888888888888,
+      "macro avg": {
+        "precision": 0.9090909090909092,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8875,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8875,
+        "support": 18.0
+      }
+    }
+  },
+  "test": {
+    "samples": 18,
+    "precision": 0.8182,
+    "recall": 1.0,
+    "f1_score": 0.9,
+    "roc_auc": 0.9753,
+    "confusion_matrix": {
+      "labels": [
+        "SAFE(0)",
+        "SCAM(1)"
+      ],
+      "matrix": [
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "false_positives_count": 2,
+    "false_negatives_count": 0,
+    "false_positive_examples": [
+      "Your Netflix billing receipt for Rs 649 has been sent to your registered email address.",
+      "Your UPI payment of Rs 350 to Metro Rail was successful. Reference ID: 61829304."
+    ],
+    "false_negative_examples": [],
+    "classification_report": {
+      "SAFE": {
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.875,
+        "support": 9.0
+      },
+      "SCAM": {
+        "precision": 0.8181818181818182,
+        "recall": 1.0,
+        "f1-score": 0.9,
+        "support": 9.0
+      },
+      "accuracy": 0.8888888888888888,
+      "macro avg": {
+        "precision": 0.9090909090909092,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8875,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8875,
+        "support": 18.0
+      }
+    }
+  }
+}
