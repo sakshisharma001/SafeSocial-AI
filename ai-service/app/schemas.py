@@ -38,3 +38,39 @@ class UrlAnalyzeResponse(BaseModel):
     findings: list[UrlFinding]
     threat_intel: ThreatIntelResult | None = None
     ssrf_safe_note: str
+
+
+class TextAnalyzeRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=5000, description="User-submitted text to classify")
+
+    @field_validator("text")
+    @classmethod
+    def strip_and_validate_text(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Text must not be blank")
+        return cleaned
+
+
+class TokenSignal(BaseModel):
+    token: str
+    weight: float
+    direction: Literal["SCAM", "SAFE"]
+
+
+class TextRuleSignal(BaseModel):
+    indicator: str
+    severity: Literal["LOW", "MEDIUM", "HIGH"]
+    explanation: str
+
+
+class TextAnalyzeResponse(BaseModel):
+    predicted_label: Literal["SCAM", "SAFE", "UNCERTAIN"]
+    scam_probability: float = Field(..., ge=0.0, le=1.0)
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    uncertainty_flag: bool
+    model_version: str
+    top_signals: list[TokenSignal]
+    rule_signals: list[TextRuleSignal]
+    extracted_urls: list[str]
+
