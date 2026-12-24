@@ -59,6 +59,42 @@ RULE_PATTERNS: list[tuple[str, str, re.Pattern[str], str]] = [
         ),
         "Message uses artificial urgency or account-suspension threats to pressure quick action.",
     ),
+    (
+        "FAKE_JOB_OFFER_NO_INTERVIEW",
+        "MEDIUM",
+        re.compile(
+            r"\b(?:no interview|without interview|direct selection|earn\s+(?:rs\.?|inr|\$)?\s*\d[\d,]*\s*(?:per|a|\/)\s*(?:day|hour|week)|part[- ]time (?:task|job).*telegram|work from home.*guaranteed)\b",
+            re.IGNORECASE,
+        ),
+        "Message promises guaranteed selection or unusually high pay without an interview, a common fake recruitment pattern.",
+    ),
+    (
+        "OFF_PLATFORM_RECRUITER_LURE",
+        "MEDIUM",
+        re.compile(
+            r"\b(?:contact (?:hr|us|recruiter)?\s*on\s*(?:telegram|whatsapp)|message\s+(?:me|us)\s+on\s+(?:telegram|whatsapp)|join\s+(?:our\s+)?telegram\s+(?:group|channel)\s+(?:for|to)\s+(?:job|task|earn|salary))\b",
+            re.IGNORECASE,
+        ),
+        "Message moves a job or task conversation to Telegram or WhatsApp, away from verifiable corporate channels.",
+    ),
+    (
+        "SPAM_PROMO_PATTERN",
+        "LOW",
+        re.compile(
+            r"\b(?:limited time offer|click here to claim|free gift|you have won|congratulations winner|100% free|exclusive giveaway|claim your (?:prize|reward|bonus))\b",
+            re.IGNORECASE,
+        ),
+        "Message contains promotional spam or prize-claim language commonly used in bulk unsolicited campaigns.",
+    ),
+    (
+        "ABUSIVE_OR_THREAT_LANGUAGE",
+        "HIGH",
+        re.compile(
+            r"\b(?:i will (?:leak|expose|ruin|destroy|hurt|kill) you|send money or (?:i will|we will)|leak your (?:photos|videos|nudes|data)|blackmail|you are a (?:loser|idiot|worthless|moron)|kill yourself)\b",
+            re.IGNORECASE,
+        ),
+        "Message contains abusive, harassing, or extortion/blackmail threat language.",
+    ),
 ]
 
 

@@ -49,3 +49,33 @@ def test_very_short_text_triggers_uncertainty_flag():
 def test_blank_text_is_rejected():
     resp = client.post("/analyze/text", json={"text": "    "})
     assert resp.status_code == 422
+
+
+def test_recruitment_fraud_rule_signals_detected():
+    payload = {
+        "text": (
+            "Work from home guaranteed! Direct selection, no interview required. "
+            "Earn Rs 5000 per day. Message us on Telegram to join our task group."
+        )
+    }
+    resp = client.post("/analyze/text", json=payload)
+    assert resp.status_code == 200
+    indicators = {r["indicator"] for r in resp.json()["rule_signals"]}
+    assert "FAKE_JOB_OFFER_NO_INTERVIEW" in indicators
+    assert "OFF_PLATFORM_RECRUITER_LURE" in indicators
+
+
+def test_spam_and_abusive_rule_signals_detected():
+    spam_resp = client.post(
+        "/analyze/text",
+        json={"text": "Congratulations winner! Limited time offer, click here to claim your prize now."},
+    )
+    assert spam_resp.status_code == 200
+    assert "SPAM_PROMO_PATTERN" in {r["indicator"] for r in spam_resp.json()["rule_signals"]}
+
+    abuse_resp = client.post(
+        "/analyze/text",
+        json={"text": "Send money or I will leak your photos and expose you to everyone."},
+    )
+    assert abuse_resp.status_code == 200
+    assert "ABUSIVE_OR_THREAT_LANGUAGE" in {r["indicator"] for r in abuse_resp.json()["rule_signals"]}
