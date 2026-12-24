@@ -30,6 +30,7 @@ ai-service/models/*.joblib
 # Node / React / Extension
 frontend/node_modules/
 frontend/dist/
+*.tsbuildinfo
 extension/node_modules/
 extension/dist/
 npm-debug.log*

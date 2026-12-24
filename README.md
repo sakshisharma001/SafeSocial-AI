@@ -4,6 +4,9 @@
 
 **Explainable, security-first digital safety platform for detecting scams, fake recruitment offers, spam, abusive messages, and suspicious URLs.**
 
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-21-007396?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -37,7 +40,7 @@ Everyday internet users regularly encounter fake job/internship offers, phishing
 | :--- | :--- | :---: | :--- |
 | **Core Backend** (`backend/`) | Java 21 · Spring Boot · Spring Security · Flyway | ✅ Pushed | `11/11` tests passing (`./mvnw test`) |
 | **AI & Cyber Service** (`ai-service/`) | Python 3.12 · FastAPI · scikit-learn | ✅ Pushed | `19/19` tests passing (`python -m pytest`) |
-| **Frontend Dashboard** (`frontend/`) | React · TypeScript · Vite · Tailwind CSS | 🚧 In Progress | Upcoming push |
+| **Frontend Dashboard** (`frontend/`) | React · TypeScript · Vite · Tailwind CSS | ✅ Pushed | Production build passing (`npm run build`) |
 | **Browser Extension** (`extension/`) | Chrome Manifest V3 | 🗺️ Planned | Future phase (outside MVP) |
 
 ---
@@ -46,7 +49,7 @@ Everyday internet users regularly encounter fake job/internship offers, phishing
 
 ```mermaid
 flowchart LR
-    U["User / Frontend\n(upcoming)"] -->|"REST + JWT"| B["Spring Boot API\nAuth · RBAC · Rate Limit · Audit"]
+    U["React + TS Frontend\n(Vite · Tailwind)"] -->|"REST + JWT"| B["Spring Boot API\nAuth · RBAC · Rate Limit · Audit"]
     B -->|"Persist"| DB[("PostgreSQL\nFlyway Schema")]
     B -->|"Internal HTTP"| AI["FastAPI AI Service\nML + Rules + URL Intel"]
     AI -->|"Structured Findings"| B
@@ -126,6 +129,7 @@ Source: [`ai-service/models/baseline_metrics.json`](ai-service/models/baseline_m
 - **Docker** (for PostgreSQL)
 - **Python 3.12+**
 - **Java 21 (JDK)**
+- **Node.js 20+**
 
 ### 1. Start PostgreSQL
 ```bash
@@ -156,6 +160,18 @@ Run tests:
 ./mvnw test                    # Windows: .\mvnw.cmd test
 ```
 
+### 4. Run Frontend Dashboard (`:5173`)
+```bash
+cd frontend
+cp .env.example .env           # Windows: copy .env.example .env
+npm install
+npm run dev
+```
+Build for production:
+```bash
+npm run build
+```
+
 ---
 
 ## 📁 Project Structure
@@ -165,7 +181,7 @@ SafeSocial-AI/
 ├── backend/              # Java 21 + Spring Boot API, security, Flyway, risk engine
 ├── ai-service/           # Python 3.12 + FastAPI, ML baseline, rules, URL analyzer
 ├── docs/                 # Architecture spec & ML dataset card
-├── frontend/             # React + TypeScript UI (in progress)
+├── frontend/             # React + TypeScript + Vite + Tailwind CSS dashboard
 ├── extension/            # Chrome MV3 extension (future phase)
 ├── docker-compose.yml    # Local PostgreSQL configuration
 └── .env.example          # Environment variable template
@@ -178,7 +194,7 @@ SafeSocial-AI/
 - [x] Secure Spring Boot backend with JWT, RBAC, rate limiting, audit logs, and Flyway migrations
 - [x] FastAPI service with `baseline-v1` scam classifier, 9 heuristic rules, and SSRF-safe URL analysis
 - [x] User feedback API with strict IDOR ownership checks
-- [ ] **Next:** React + TypeScript + Tailwind frontend dashboard, analysis UI, history, and feedback views
+- [x] React + TypeScript + Tailwind frontend dashboard, analysis UI, history, and feedback views
 - [ ] **Future:** Larger licensed multi-class ML dataset & Chrome Manifest V3 extension
 - [ ] Live social platform integrations (Instagram/LinkedIn DMs, auto-blocking) are intentionally **out of scope**
 
