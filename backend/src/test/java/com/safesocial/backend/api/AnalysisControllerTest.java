@@ -173,4 +173,52 @@ class AnalysisControllerTest {
                         .content("{\"text\": \"   \", \"url\": \"\"}"))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void feedbackSubmissionEnforcesOwnershipAndRecordsAuditLog() throws Exception {
+        when(aiServiceClient.analyzeText(anyString())).thenReturn(Optional.of(new TextAnalyzeResponse(
+                "SAFE",
+                0.12,
+                0.88,
+                false,
+                "baseline-v1",
+                List.of(),
+                List.of(),
+                List.of()
+        )));
+
+        MvcResult result = mockMvc.perform(post("/api/analyses")
+                        .header("Authorization", "Bearer " + userAToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"text\": \"Hi, your interview is confirmed for Monday at 10 AM.\"}"))
+                .andExpect(status().isCreated())
+                .andReturn();
+
+        String analysisId = result.getResponse().getContentAsString()
+                .replaceAll(".*\"id\":\"([^\"]+)\".*", "$1");
+
+        mockMvc.perform(post("/api/analyses/" + analysisId + "/feedback")
+                        .header("Authorization", "Bearer " + userAToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"label\": \"HELPFUL\", \"notes\": \"Clear explanation\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.analysisId").value(analysisId))
+                .andExpect(jsonPath("$.label").value("HELPFUL"));
+
+        mockMvc.perform(get("/api/analyses/" + analysisId + "/feedback")
+                        .header("Authorization", "Bearer " + userAToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].label").value("HELPFUL"));
+
+        // Different user must NOT submit or read feedback on Alice's analysis
+        mockMvc.perform(post("/api/analyses/" + analysisId + "/feedback")
+                        .header("Authorization", "Bearer " + userBToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"label\": \"FALSE_POSITIVE\"}"))
+                .andExpect(status().isNotFound());
+
+        assertThat(auditLogRepository.findAll())
+                .extracting("eventType")
+                .contains("FEEDBACK_SUBMITTED");
+    }
 }

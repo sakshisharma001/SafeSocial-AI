@@ -3,6 +3,8 @@ package com.safesocial.backend.api;
 import com.safesocial.backend.api.dto.AnalysisDetailResponse;
 import com.safesocial.backend.api.dto.AnalysisSummaryResponse;
 import com.safesocial.backend.api.dto.CreateAnalysisRequest;
+import com.safesocial.backend.api.dto.CreateFeedbackRequest;
+import com.safesocial.backend.api.dto.FeedbackResponse;
 import com.safesocial.backend.service.AnalysisService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -51,6 +53,28 @@ public class AnalysisController {
             @PathVariable UUID id,
             Authentication authentication) {
         return ResponseEntity.ok(analysisService.getById(id, authentication.getName()));
+    }
+
+    @PostMapping("/{id}/feedback")
+    public ResponseEntity<FeedbackResponse> submitFeedback(
+            @PathVariable UUID id,
+            @Valid @RequestBody CreateFeedbackRequest request,
+            Authentication authentication,
+            HttpServletRequest httpRequest) {
+        FeedbackResponse response = analysisService.submitFeedback(
+                id,
+                request,
+                authentication.getName(),
+                extractClientIp(httpRequest)
+        );
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/{id}/feedback")
+    public ResponseEntity<List<FeedbackResponse>> getFeedback(
+            @PathVariable UUID id,
+            Authentication authentication) {
+        return ResponseEntity.ok(analysisService.getFeedbackForAnalysis(id, authentication.getName()));
     }
 
     private String extractClientIp(HttpServletRequest request) {

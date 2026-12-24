@@ -8,4 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface FeedbackRepository extends JpaRepository<Feedback, UUID> {
     List<Feedback> findByReviewStatusOrderByCreatedAtDesc(ReviewStatus reviewStatus);
+    List<Feedback> findByAnalysisIdOrderByCreatedAtDesc(UUID analysisId);
 }

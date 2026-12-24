@@ -3,9 +3,12 @@ package com.safesocial.backend.service;
 import com.safesocial.backend.api.dto.AnalysisDetailResponse;
 import com.safesocial.backend.api.dto.AnalysisSummaryResponse;
 import com.safesocial.backend.api.dto.CreateAnalysisRequest;
+import com.safesocial.backend.api.dto.CreateFeedbackRequest;
+import com.safesocial.backend.api.dto.FeedbackResponse;
 import com.safesocial.backend.api.dto.FindingResponse;
 import com.safesocial.backend.domain.Analysis;
 import com.safesocial.backend.domain.AnalysisFinding;
+import com.safesocial.backend.domain.Feedback;
 import com.safesocial.backend.domain.InputType;
 import com.safesocial.backend.domain.User;
 import com.safesocial.backend.exception.ResourceNotFoundException;
@@ -14,6 +17,7 @@ import com.safesocial.backend.integration.AiServiceDtos.TextAnalyzeResponse;
 import com.safesocial.backend.integration.AiServiceDtos.UrlAnalyzeResponse;
 import com.safesocial.backend.repository.AnalysisFindingRepository;
 import com.safesocial.backend.repository.AnalysisRepository;
+import com.safesocial.backend.repository.FeedbackRepository;
 import com.safesocial.backend.repository.UserRepository;
 import com.safesocial.backend.service.ExplainableRiskEngine.FindingItem;
 import com.safesocial.backend.service.ExplainableRiskEngine.RiskEvaluation;
@@ -36,6 +40,7 @@ public class AnalysisService {
     private final UserRepository userRepository;
     private final AnalysisRepository analysisRepository;
     private final AnalysisFindingRepository findingRepository;
+    private final FeedbackRepository feedbackRepository;
     private final AiServiceClient aiServiceClient;
     private final ExplainableRiskEngine riskEngine;
     private final AuditLogService auditLogService;
@@ -44,12 +49,14 @@ public class AnalysisService {
             UserRepository userRepository,
             AnalysisRepository analysisRepository,
             AnalysisFindingRepository findingRepository,
+            FeedbackRepository feedbackRepository,
             AiServiceClient aiServiceClient,
             ExplainableRiskEngine riskEngine,
             AuditLogService auditLogService) {
         this.userRepository = userRepository;
         this.analysisRepository = analysisRepository;
         this.findingRepository = findingRepository;
+        this.feedbackRepository = feedbackRepository;
         this.aiServiceClient = aiServiceClient;
         this.riskEngine = riskEngine;
         this.auditLogService = auditLogService;
@@ -171,6 +178,64 @@ public class AnalysisService {
                         : "Verify sender identity through an official channel before taking action."
         );
         return toDetailResponse(analysis, findings, recommendations);
+    }
+
+    @Transactional
+    public FeedbackResponse submitFeedback(
+            UUID analysisId,
+            CreateFeedbackRequest request,
+            String userEmail,
+            String ipAddress) {
+        Analysis analysis = analysisRepository.findById(analysisId)
+                .orElseThrow(() -> new ResourceNotFoundException("Analysis not found"));
+
+        if (!analysis.getUser().getEmail().equals(userEmail)) {
+            throw new ResourceNotFoundException("Analysis not found");
+        }
+
+        User user = analysis.getUser();
+        String sanitizedNotes = normalizeBlank(request.notes());
+        Feedback saved = feedbackRepository.save(new Feedback(
+                analysis,
+                user,
+                request.label(),
+                sanitizedNotes
+        ));
+
+        auditLogService.record(
+                user,
+                "FEEDBACK_SUBMITTED",
+                ipAddress,
+                "analysisId=" + analysis.getId() + ",label=" + request.label()
+        );
+
+        return toFeedbackResponse(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<FeedbackResponse> getFeedbackForAnalysis(UUID analysisId, String userEmail) {
+        Analysis analysis = analysisRepository.findById(analysisId)
+                .orElseThrow(() -> new ResourceNotFoundException("Analysis not found"));
+
+        if (!analysis.getUser().getEmail().equals(userEmail)) {
+            throw new ResourceNotFoundException("Analysis not found");
+        }
+
+        return feedbackRepository.findByAnalysisIdOrderByCreatedAtDesc(analysisId)
+                .stream()
+                .map(this::toFeedbackResponse)
+                .toList();
+    }
+
+    private FeedbackResponse toFeedbackResponse(Feedback feedback) {
+        return new FeedbackResponse(
+                feedback.getId(),
+                feedback.getAnalysis().getId(),
+                feedback.getLabel(),
+                feedback.getNotes(),
+                feedback.getReviewStatus(),
+                feedback.getCreatedAt()
+        );
     }
 
     private AnalysisDetailResponse toDetailResponse(

@@ -161,6 +161,12 @@ public class ExplainableRiskEngine {
         if (indicators.contains("REMOTE_ACCESS_APP_LURE")) {
             actions.add("Do not install remote-access apps (AnyDesk/TeamViewer) or unknown APK files requested by strangers.");
         }
+        if (indicators.contains("FAKE_JOB_OFFER_NO_INTERVIEW") || indicators.contains("OFF_PLATFORM_RECRUITER_LURE")) {
+            actions.add("Verify job or internship offers on the company's official careers page instead of Telegram or WhatsApp groups.");
+        }
+        if (indicators.contains("ABUSIVE_OR_THREAT_LANGUAGE")) {
+            actions.add("Preserve screenshots as evidence, do not send money, block the sender, and report threats to the platform or cybercrime helpline.");
+        }
         if (hasUrls && (riskLevel == RiskLevel.HIGH || riskLevel == RiskLevel.MEDIUM)) {
             actions.add("Do not click the suspicious link; visit the organization's official website or app directly.");
         }
